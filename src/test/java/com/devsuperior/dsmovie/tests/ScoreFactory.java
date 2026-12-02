@@ -20,7 +20,14 @@ public class ScoreFactory {
 		movie.getScores().add(score);
 		return score;
 	}
-	
+
+	public static ScoreEntity createScoreEntity(Long movieId) {
+		MovieEntity movie = MovieFactory.createMovieEntity(movieId);
+		ScoreEntity score = createScoreEntity();
+		score.setMovie(movie);
+		return score;
+	}
+
 	public static ScoreDTO createScoreDTO() {
 		ScoreEntity score = createScoreEntity();
 		return new ScoreDTO(score.getId().getMovie().getId(), score.getValue());
